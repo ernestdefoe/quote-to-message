@@ -40,7 +40,7 @@ function quoteInMessage(post: Post) {
   const content = messageFor(selectedIn(post) || shorten(textOfPost(post.contentHtml() || '')), attribution);
 
   // ComposerBody is a lazy core module, and the message composer a lazy module of flarum/messages.
-  import('flarum/forum/components/ComposerBody').then(() =>
+  flarum.reg.asyncModuleImport('flarum/forum/components/ComposerBody').then(() =>
     app.composer
       .load(messageComposer, {
         user: app.session.user,

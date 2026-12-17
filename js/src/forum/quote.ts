@@ -54,10 +54,12 @@ const WRAPPERS = new Set(['DIV', 'SPAN']);
 /** Elements that end a line of their own. */
 const BLOCKS = new Set(['P', 'DIV', 'BR', 'PRE', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'LI', 'UL', 'OL']);
 
-/** The readable text of a post's rendered HTML, kept to the elements above. */
-export function textOfPost(html: string, doc: Document = document): string {
-  const root = doc.createElement('div');
-  root.innerHTML = html;
+/**
+ * The readable text of a post's rendered HTML, kept to the elements above. Parsed into an inert
+ * document: unlike a detached element of the page, it loads no pictures and runs no handlers.
+ */
+export function textOfPost(html: string): string {
+  const root = new DOMParser().parseFromString(html, 'text/html').body;
 
   const lines: string[] = [];
   let line = '';

@@ -29,17 +29,10 @@
         "flarum/messages": "^2.0"
     },
     "require-dev": {
-        "ernestdefoe/flarum-dev-kit": "^1.0",
         "flarum/phpstan": "^2.0",
         "flarum/testing": "^2.0",
         "phpstan/phpstan-strict-rules": "^2.0"
     },
-    "repositories": [
-        {
-            "type": "composer",
-            "url": "https://git.ernestdefoe.online/api/packages/ernestdefoe/composer"
-        }
-    ],
     "autoload": {
         "psr-4": {
             "ErnestDefoe\\QuoteToMessage\\": "src/"
