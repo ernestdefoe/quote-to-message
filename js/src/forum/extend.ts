@@ -1,10 +1,2 @@
-import Extend from 'flarum/common/extenders';
-import Item from './models/Item';
-import ItemCreatedNotification from './components/ItemCreatedNotification';
-
-/* The declarative half of the forum: the model, the page (a lazy chunk, fetched when opened) and the notification. */
-export default [
-  new Extend.Store().add('quote-to-message-items', Item),
-  new Extend.Routes().add('ernestdefoe-quote-to-message.items', '/items', () => import('./components/ItemsPage')),
-  new Extend.Notification().add('quoteToMessageItemCreated', ItemCreatedNotification),
-];
+/* Nothing declarative to register on the forum: the post action is added in index.tsx. */
+export default [];

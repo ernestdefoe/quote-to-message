@@ -1,13 +1,15 @@
-# Quote-To-Message
+# Quote to Message
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg) [![Latest Stable Version](https://img.shields.io/packagist/v/ernestdefoe/quote-to-message.svg)](https://packagist.org/packages/ernestdefoe/quote-to-message)
 
-A [Flarum 2](https://flarum.org) extension. _One sentence on what it does for a forum._
+A [Flarum 2](https://flarum.org) extension: quote a forum post in a private message, the way phpBB's "quote in a PM" works. It adds to [flarum/messages](https://github.com/flarum/messages) and needs it enabled.
 
 ## What it does
 
-- **Items.** Members keep a list of items on the Items page (`/items`, linked in the sidebar). Each shows its author and when it was added; its owner or an administrator can delete it.
-- **Notifications.** Administrators are told when someone adds an item. Each member can turn that off in their notification settings.
+- **Quote in a message**, in every post's menu (the ⋯ button). It opens the message composer with the post quoted and a link back to it. You pick who it goes to in the composer, as with any message: one person on Flarum 2.0, several where flarum/messages allows it.
+- **Quote just a part.** Select some text in the post first, and only that is quoted.
+- **Only what everyone can see is quoted.** A whole-post quote keeps the post's text, lists and links, and leaves out other quotes, spoilers, pictures and blocks other extensions hide (such as "reply to see"). Long posts are cut at 2,000 characters.
+- **Nothing new to store.** The message is sent and saved by flarum/messages like any other, with its usual checks and notifications.
 
 ## Install
 
@@ -15,7 +17,7 @@ A [Flarum 2](https://flarum.org) extension. _One sentence on what it does for a 
 composer require ernestdefoe/quote-to-message
 ```
 
-Then enable it in your admin panel under Extensions.
+Then enable it in your admin panel under Extensions (flarum/messages must be enabled first).
 
 ## Update
 
@@ -25,10 +27,9 @@ php flarum migrate
 php flarum cache:clear
 ```
 
-## Settings
+## Permissions
 
-- **Longest item title**: the most characters a title may have (100 by default, up to 200).
-- **Permissions**: who may add items (Members by default), on the Permissions page.
+- **Quote posts in a private message** (in the Reply section of the Permissions page): Members by default. The action also needs flarum/messages' own permission to send messages; guests never see it.
 
 ## Links
 

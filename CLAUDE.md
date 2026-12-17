@@ -1,4 +1,4 @@
-# Quote-To-Message (ernestdefoe/quote-to-message)
+# Quote to Message (ernestdefoe/quote-to-message)
 
 Flarum 2 extension, id `ernestdefoe-quote-to-message`, namespace `ErnestDefoe\QuoteToMessage\`.
 Keep that exact case (capital D) in every psr-4 prefix and `namespace` line: listeners, container bindings and
@@ -6,12 +6,25 @@ Composer prefixes match class names letter for letter, and the CI's standards jo
 
 ## What this extension is
 
-_Fill this in: what it does, for whom, and the decisions behind it._
+A "Quote in a message" item in each post's menu (PostControls.userControls) opens flarum/messages'
+own MessageComposer with the post quoted (`> ` lines + "{name} wrote this in {url}"). Asked for by Ben
+(@93ben, Discord 2026-12-15, phpBB-style quote to PM); Ernest chose a standalone extension over adding
+it to Group Messages (abandoned at 2.1), 2026-12-17.
 
-It was generated from `ernestdefoe/flarum-extension-template`. The example **Item** (model, JSON:API
-resource `quote-to-message-items`, policy, migration, `/items` page, admin setting, permission,
-notification and tests) shows every piece wired the Floxum-100 way: replace it with the real feature,
-keeping the shape.
+- Hard-requires flarum/messages. No tables, no endpoints: the message is saved by flarum/messages.
+- `canQuoteToMessage` (forum attribute) = our permission `ernestdefoe-quote-to-message.use` (Members by
+  default) AND flarum/messages' `sendAnyMessage`.
+- Recipients are chosen in the composer: core 2.0 allows one (`maxItems: 1`), 2.1 several.
+- Whole-post quote text (`js/src/forum/quote.ts`) is an ALLOW-LIST of elements; class-less DIV/SPAN
+  only, so spoilers and other extensions' hidden blocks never travel. A selection inside the post is
+  quoted as chosen.
+
+## Traps
+- 🚨 PostControls is a plain object: `extend('flarum/forum/utils/PostControls', ...)` by module path
+  extends a prototype and silently adds nothing. Import it and extend the object.
+- 🚨 Core 2.0.2's `asyncModuleImport` sets `m.default ??= m` on every class it loads, so once
+  ComposerBody has a static `default`, MessageComposer INHERITS it and `.default` is ComposerBody
+  (the composer throws "reading 'bind'"). Use the loaded class itself (`messageComposer()` in index.tsx).
 
 ## First steps after generating
 

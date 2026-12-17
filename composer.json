@@ -1,9 +1,12 @@
 {
     "name": "ernestdefoe/quote-to-message",
-    "description": "Quote-To-Message for Flarum 2.",
+    "description": "Quote a forum post in a private message to one or more members (flarum/messages).",
     "keywords": [
         "flarum",
-        "flarum-extension"
+        "flarum-extension",
+        "messages",
+        "quote",
+        "private messages"
     ],
     "type": "flarum-extension",
     "license": "MIT",
@@ -22,7 +25,8 @@
     ],
     "require": {
         "php": "^8.3",
-        "flarum/core": "^2.0"
+        "flarum/core": "^2.0",
+        "flarum/messages": "^2.0"
     },
     "require-dev": {
         "ernestdefoe/flarum-dev-kit": "^1.0",
@@ -48,10 +52,10 @@
     },
     "extra": {
         "flarum-extension": {
-            "title": "Quote-To-Message",
+            "title": "Quote to Message",
             "category": "feature",
             "icon": {
-                "name": "fas fa-cube",
+                "name": "fas fa-quote-right",
                 "backgroundColor": "#4d698e",
                 "color": "#ffffff"
             },

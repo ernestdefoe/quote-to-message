@@ -14,8 +14,11 @@ class ForumFields
     public function __invoke(): array
     {
         return [
-            Schema\Boolean::make('quoteToMessageCanCreate')
-                ->get(fn (object $forum, Context $context): bool => $context->getActor()->can('ernestdefoe-quote-to-message.create')),
+            // Our permission, and flarum/messages' own: someone who can't send messages couldn't
+            // send the quote either, so they don't get the action.
+            Schema\Boolean::make('canQuoteToMessage')
+                ->get(fn (object $forum, Context $context): bool => $context->getActor()->hasPermission('ernestdefoe-quote-to-message.use')
+                    && $context->getActor()->can('sendAnyMessage')),
         ];
     }
 }
